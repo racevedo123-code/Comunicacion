@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participación Escuela-Familia</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+        <div class="container">
+            <!-- Header Shared -->
+            <header style="text-align: center; margin-bottom: 2rem;">
+                <!-- Placeholder for Logo -->
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏫</div>
+                <h1 id="main-title">Comunicación y Participación<br>Escuela-Familia</h1>
+            </header>
+
+            <!-- View: Landing (User Selection) -->
+            <section id="landing-view">
+                <p>Seleccione su perfil para comenzar el instrumento:</p>
+
+                <div class="user-selection">
+                    <div class="role-card" data-type="docente">
+                        <span class="role-icon">👩‍🏫</span>
+                        <div class="role-title">Soy Docente</div>
+                    </div>
+
+                    <div class="role-card" data-type="apoderado">
+                        <span class="role-icon">👨‍👩‍👧</span>
+                        <div class="role-title">Soy Apoderado</div>
+                    </div>
+
+                    <div class="role-card" data-type="gestion">
+                        <span class="role-icon">📊</span>
+                        <div class="role-title">Equipo de Gestión</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Instrument -->
+            <section id="instrument-view" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 id="instrument-title">Encuesta</h2>
+                    <span id="question-counter" style="color: var(--text-light); font-size: 0.9rem;">Pregunta 1 de
+                        10</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <div id="question-container">
+                    <!-- Dynamic Question Content -->
+                </div>
+
+                <div class="controls">
+                    <button id="btn-back" class="btn btn-secondary">← Volver</button>
+                    <!-- Next is handled by option selection automatically -->
+                </div>
+            </section>
+
+            <!-- View: Results -->
+            <section id="results-view" class="hidden">
+                <div id="results-content">
+                    <!-- Dynamic Results -->
+                </div>
+            </section>
+
+            <footer style="margin-top: 4rem; text-align: center; border-top: 1px solid #eee; padding-top: 1rem;">
+                <a href="dashboard.html" style="color: #999; text-decoration: none; font-size: 0.8rem;">📊 Ver
+                    Resultados (Dashboard)</a>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

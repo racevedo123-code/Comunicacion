@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Participación Escuela-Familia</title>
+
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Dashboard Custom Styles extension */
+        body {
+            background-color: #f4f6f9;
+            background-image: none;
+            /* Override main gradient for cleaner data view, or keep if preferred. Let's keep a subtle one. */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: block;
+            /* Override flex center from main style */
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            padding-bottom: 4rem;
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Grid Areas */
+        /* Stats Row */
+        .area-stat-date {
+            grid-column: span 3;
+        }
+
+        .area-stat-total {
+            grid-column: span 3;
+        }
+
+        .area-stat-dist {
+            grid-column: span 6;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        /* Main Analysis */
+        .area-radar {
+            grid-column: span 8;
+            min-height: 500px;
+        }
+
+        .area-sidebar {
+            grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Items */
+        .area-items-header {
+            grid-column: span 12;
+            margin-top: 2rem;
+        }
+
+        .area-item {
+            grid-column: span 4;
+        }
+
+        @media (max-width: 1024px) {
+
+            .area-stat-date,
+            .area-stat-total,
+            .area-sidebar {
+                grid-column: span 6;
+            }
+
+            .area-stat-dist {
+                grid-column: span 12;
+            }
+
+            .area-radar {
+                grid-column: span 12;
+            }
+
+            .area-item {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+
+            .area-stat-date,
+            .area-stat-total,
+            .area-sidebar,
+            .area-stat-dist,
+            .area-radar,
+            .area-item {
+                grid-column: span 1;
+            }
+        }
+
+        /* Stat Typography */
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        h3.card-title {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h3.card-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 1.2rem;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        .item-chart-box {
+            height: 250px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="dashboard-header">
+        <div class="brand-logo">🏫 Participación Analytics</div>
+        <div style="display: flex; gap: 1rem;">
+            <a href="plan.html" class="btn btn-primary" style="font-size: 0.9rem; padding: 0.5rem 1rem;">
+                🚀 Ver Plan de Mejora
+            </a>
+            <a href="index.html" class="btn btn-secondary" style="font-size: 0.9rem;">
+                ← Volver al Formulario
+            </a>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+        <!-- Stats -->
+        <div class="glass-card area-stat-total" style="background: linear-gradient(135deg, #fff, #f0f4ff);">
+            <div class="stat-value" id="total-responses">0</div>
+            <div class="stat-label">Total Respuestas</div>
+        </div>
+
+        <div class="glass-card area-stat-date">
+            <div class="stat-value" id="last-update"
+                style="font-size: 1.5rem; color: var(--text-main); line-height: 1.5rem; margin-top: 0.5rem;">--/--</div>
+            <div class="stat-label">Última Actualización</div>
+        </div>
+
+        <div class="glass-card area-stat-dist">
+            <div style="flex: 1;">
+                <h3 class="card-title">Participación por Estamento</h3>
+                <p style="text-align: left; margin: 0; font-size: 0.9rem; color: #666;">Distribución de las respuestas
+                    recibidas.</p>
+            </div>
+            <div style="width: 150px; height: 150px;">
+                <canvas id="typeDistributionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Main Radar -->
+        <div class="glass-card area-radar">
+            <h3 class="card-title">Comparativa Multidimensional</h3>
+            <p style="text-align: left; opacity: 0.7; font-size: 0.9rem;">Visualiza las brechas de percepción entre
+                Docentes, Apoderados y Gestión en las 5 dimensiones clave.</p>
+            <div class="chart-container" style="height: 400px; display: flex; justify-content: center;">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Mini Sidebar Stats / Info -->
+        <div class="area-sidebar">
+            <div class="glass-card" style="background: var(--primary); color: white;">
+                <h3 class="card-title" style="color: white; border-color: white;">Foco Prioritario</h3>
+                <p style="color: rgba(255,255,255,0.9); text-align: left;">
+                    La dimensión con menor puntaje promedio es <strong>Barreras y Facilitadores</strong> (Simulado).
+                </p>
+            </div>
+            <div class="glass-card">
+                <h3 class="card-title">Leyenda</h3>
+                <ul style="list-style: none; padding: 0; font-size: 0.9rem; color: #555;">
+                    <li style="margin-bottom: 8px;"><span
+                            style="display:inline-block; width:10px; height:10px; background:#3498db; border-radius:50%; margin-right:8px;"></span>Docentes
+                    </li>
+                    <li style="margin-bottom: 8px;"><span
+                            style="display:inline-block; width:10px; height:10px; background:#e67e22; border-radius:50%; margin-right:8px;"></span>Apoderados
+                    </li>
+                    <li><span
+                            style="display:inline-block; width:10px; height:10px; background:#9b59b6; border-radius:50%; margin-right:8px;"></span>Equipo
+                        Gestión</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Items Header -->
+        <div class="area-items-header">
+            <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-main);">Detalle Indicador por Indicador
+            </h2>
+            <p style="text-align: left;">Análisis granulado de cada respuesta.</p>
+        </div>
+
+        <!-- Dynamic Items Container -->
+        <!-- Will be populated by JS into divs with class 'glass-card area-item' -->
+        <div id="items-wrapper" style="display: contents;"></div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="data.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

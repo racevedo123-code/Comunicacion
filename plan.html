@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Mejora - Participación 2025</title>
+
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #2b2d42;
+        }
+
+        /* Hero Section */
+        .plan-header {
+            background-color: white;
+            padding: 2rem 2rem 3rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .plan-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .plan-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        /* Objective Section */
+        .objective-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid var(--primary);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .objective-main-text {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .smart-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .smart-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .smart-label {
+            font-size: 0.75rem;
+            color: #888;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .smart-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Actions Grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .action-header {
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .action-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-block h4 {
+            font-size: 0.85rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #444;
+            margin: 0;
+        }
+
+        .theory-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: auto;
+            /* Push to bottom if content varies */
+        }
+
+        .theory-title {
+            color: #b45309;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Gantt */
+        .gantt-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        /* Utilities */
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="plan-header">
+        <div class="header-content">
+            <div class="plan-title">Plan de Mejora 2025</div>
+            <div class="plan-subtitle">Estrategia integral para el fortalecimiento de la relación Escuela-Familia basada
+                en evidencia.</div>
+            <div>
+                <a href="dashboard.html" class="btn btn-primary">← Volver al Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <!-- Objective -->
+        <section class="objective-section">
+            <h2 class="section-title">🎯 Objetivo General (SMART)</h2>
+            <div class="objective-main-text">
+                Lograr un <span
+                    style="background: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%); padding: 0 6px; font-weight: 700;">aumento
+                    del 25%</span> en la participación efectiva de las familias para Diciembre de 2025, mediante la
+                implementación de canales de comunicación bidireccional y programas de formación parental.
+            </div>
+
+            <div class="smart-cards">
+                <div class="smart-card">
+                    <div class="smart-label">Específico</div>
+                    <div class="smart-value">Asistencia Efectiva</div>
+                </div>
+                <div class="smart-card">
+                    <div class="smart-label">Medible</div>
+                    <div class="smart-value">+25% Registro</div>
+                </div>
+                <div class="smart-card">
+                    <div class="smart-label">Alcanzable</div>
+                    <div class="smart-value">Recursos Propios</div>
+                </div>
+                <div class="smart-card">
+                    <div class="smart-label">Relevante</div>
+                    <div class="smart-value">Impacto Educativo</div>
+                </div>
+                <div class="smart-card">
+                    <div class="smart-label">Tiempo</div>
+                    <div class="smart-value">Año Escolar 2025</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actions -->
+        <section>
+            <h2 class="section-title">🚀 Acciones Estratégicas</h2>
+            <div class="actions-grid">
+
+                <!-- Action 1 -->
+                <article class="action-card">
+                    <div class="action-header" style="background: var(--primary);">
+                        <div class="tag">Aprendizaje en el Hogar</div>
+                        <h3 style="font-size: 1.25rem; font-weight: 700;">1. Talleres "Herramientas"</h3>
+                    </div>
+                    <div class="action-body">
+                        <div class="info-block">
+                            <h4>¿Qué haremos?</h4>
+                            <p>Ciclo de 4 talleres prácticos anuales donde se enseñan estrategias concretas de apoyo
+                                pedagógico para el hogar.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Responsable</h4>
+                            <p>Unidad Técnica (UTP) + Psicólogo</p>
+                        </div>
+
+                        <div class="theory-box">
+                            <div class="theory-title">📒 Fundamentación Teórica</div>
+                            <p class="info-block" style="font-size: 0.85rem; color: #78350f;">
+                                Vinculado a <strong>Epstein Tipo 4</strong>. Busca aumentar la <strong>Autoeficacia
+                                    Parental (Hoover-Dempsey)</strong> capacitando a los padres para que se sientan
+                                competentes al ayudar.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Action 2 -->
+                <article class="action-card">
+                    <div class="action-header" style="background: var(--secondary);">
+                        <div class="tag">Toma de Decisiones</div>
+                        <h3 style="font-size: 1.25rem; font-weight: 700;">2. Consejos Híbridos</h3>
+                    </div>
+                    <div class="action-body">
+                        <div class="info-block">
+                            <h4>¿Qué haremos?</h4>
+                            <p>Habilitación de transmisión online para todas las reuniones de apoderados mensuales.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Responsable</h4>
+                            <p>Profesor Jefe + Soporte TI</p>
+                        </div>
+
+                        <div class="theory-box">
+                            <div class="theory-title">⚖️ Fundamentación Teórica</div>
+                            <p class="info-block" style="font-size: 0.85rem; color: #78350f;">
+                                Alineado con <strong>Epstein Tipo 5</strong>. Reduce las barreras del <strong>Contexto
+                                    de Vida (Hoover-Dempsey)</strong>, permitiendo participar a quienes trabajan o
+                                cuidan a otros.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Action 3 -->
+                <article class="action-card">
+                    <div class="action-header" style="background: var(--accent);">
+                        <div class="tag">Comunicación</div>
+                        <h3 style="font-size: 1.25rem; font-weight: 700;">3. Escuela Conectada</h3>
+                    </div>
+                    <div class="action-body">
+                        <div class="info-block">
+                            <h4>¿Qué haremos?</h4>
+                            <p>Envío sistemático de boletín semanal vía WhatsApp Business con infografías resumen.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Responsable</h4>
+                            <p>Inspectoría General</p>
+                        </div>
+
+                        <div class="theory-box">
+                            <div class="theory-title">📢 Fundamentación Teórica</div>
+                            <p class="info-block" style="font-size: 0.85rem; color: #78350f;">
+                                Corresponde a <strong>Epstein Tipo 2</strong>. Refuerza las <strong>Invitaciones de la
+                                    Escuela (Hoover-Dempsey)</strong>, enviando una señal clara de que la familia es
+                                bienvenida e informada.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Gantt -->
+        <section class="gantt-container">
+            <h2 class="section-title">📅 Cronograma 2025</h2>
+
+            <div style="min-width: 800px; padding-bottom: 1rem;">
+                <!-- Grid Header -->
+                <div
+                    style="display: grid; grid-template-columns: 2fr repeat(12, 1fr); gap: 2px; margin-bottom: 1rem; border-bottom: 2px solid #eee; padding-bottom: 0.5rem;">
+                    <div style="font-weight: 700; color: #999; font-size: 0.8rem;">ACTIVIDAD</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">ENE</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">FEB</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">MAR</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">ABR</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">MAY</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">JUN</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">JUL</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">AGO</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">SEP</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">OCT</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">NOV</div>
+                    <div style="text-align: center; font-size: 0.7rem; font-weight: 700; color: #999;">DIC</div>
+                </div>
+
+                <!-- Row 1 -->
+                <div
+                    style="display: grid; grid-template-columns: 2fr repeat(12, 1fr); gap: 2px; align-items: center; margin-bottom: 1rem; padding: 0.5rem 0; border-bottom: 1px solid #f9f9f9;">
+                    <div style="font-weight: 600; font-size: 0.9rem;">Planificación</div>
+                    <div style="grid-column: 2 / span 2; background: #e2e8f0; height: 10px; border-radius: 5px;"></div>
+                </div>
+
+                <!-- Row 2 -->
+                <div
+                    style="display: grid; grid-template-columns: 2fr repeat(12, 1fr); gap: 2px; align-items: center; margin-bottom: 1rem; padding: 0.5rem 0; border-bottom: 1px solid #f9f9f9;">
+                    <div style="font-weight: 600; font-size: 0.9rem;">Talleres Herramientas</div>
+                    <!-- Apr -->
+                    <div
+                        style="grid-column: 5 / span 1; background: var(--primary); height: 14px; border-radius: 7px; margin: 0 20%;">
+                    </div>
+                    <!-- Jun -->
+                    <div
+                        style="grid-column: 7 / span 1; background: var(--primary); height: 14px; border-radius: 7px; margin: 0 20%;">
+                    </div>
+                    <!-- Aug -->
+                    <div
+                        style="grid-column: 9 / span 1; background: var(--primary); height: 14px; border-radius: 7px; margin: 0 20%;">
+                    </div>
+                    <!-- Oct -->
+                    <div
+                        style="grid-column: 11 / span 1; background: var(--primary); height: 14px; border-radius: 7px; margin: 0 20%;">
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div
+                    style="display: grid; grid-template-columns: 2fr repeat(12, 1fr); gap: 2px; align-items: center; margin-bottom: 1rem; padding: 0.5rem 0; border-bottom: 1px solid #f9f9f9;">
+                    <div style="font-weight: 600; font-size: 0.9rem;">Consejos Híbridos</div>
+                    <div
+                        style="grid-column: 4 / span 10; background: var(--secondary); height: 10px; border-radius: 5px; opacity: 0.6;">
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div
+                    style="display: grid; grid-template-columns: 2fr repeat(12, 1fr); gap: 2px; align-items: center; margin-bottom: 0; padding: 0.5rem 0;">
+                    <div style="font-weight: 600; font-size: 0.9rem;">Escuela Conectada</div>
+                    <div
+                        style="grid-column: 4 / span 10; background: var(--accent); height: 10px; border-radius: 5px; opacity: 0.6;">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer style="text-align: center; color: #aaa; padding: 2rem;">
+        &copy; 2025 Plataforma de Participación
+    </footer>
+</body>
+
+</html>
